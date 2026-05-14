@@ -1,20 +1,22 @@
 from contextlib import asynccontextmanager
-from datetime import datetime
 
-from fastapi import FastAPI, Depends
-from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
+from fastapi import FastAPI
+from motor.motor_asyncio import AsyncIOMotorClient
 
 from app.config import settings
+from app import database
+from app.routers.health import router as health_router
+from app.routers.students import router as students_router
+
+is_dev = settings.env == "development"
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.db_client = AsyncIOMotorClient(settings.mongodb_url)
+    database.client = AsyncIOMotorClient(settings.mongodb_url)
     yield
-    app.state.db_client.close()
+    database.client.close()
 
-
-is_dev = settings.env == "development"
 
 app = FastAPI(
     title="facelib-server",
@@ -24,12 +26,5 @@ app = FastAPI(
     openapi_url="/openapi.json" if is_dev else None,
 )
 
-
-def get_db() -> AsyncIOMotorDatabase:
-    return app.state.db_client[settings.database_name]
-
-
-@app.get("/health")
-async def health(db: AsyncIOMotorDatabase = Depends(get_db)):
-    await db.command("ping")
-    return {"status": "ok", "app": "facelib-server", "timestamp": datetime.now()}
+app.include_router(health_router, tags=["health"])
+app.include_router(students_router, prefix="/students", tags=["students"])
