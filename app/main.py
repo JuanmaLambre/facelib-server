@@ -1,17 +1,15 @@
 from contextlib import asynccontextmanager
-import os
-from datetime import datetime
+    from datetime import datetime
 
 from fastapi import FastAPI, Depends
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 
-MONGODB_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
-DATABASE_NAME = os.getenv("DATABASE_NAME", "facelib")
+from app.config import settings
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.db_client = AsyncIOMotorClient(MONGODB_URL)
+    app.state.db_client = AsyncIOMotorClient(settings.mongodb_url)
     yield
     app.state.db_client.close()
 
@@ -20,7 +18,7 @@ app = FastAPI(title="facelib-server", lifespan=lifespan)
 
 
 def get_db() -> AsyncIOMotorDatabase:
-    return app.state.db_client[DATABASE_NAME]
+    return app.state.db_client[settings.database_name]
 
 
 @app.get("/health")

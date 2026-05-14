@@ -25,6 +25,16 @@ docker-compose up
 El servidor queda disponible en `http://localhost:8000`.  
 Documentación interactiva: `http://localhost:8000/docs`.
 
+## Variables de entorno
+
+| Variable        | Default                     | Descripción                |
+| --------------- | --------------------------- | -------------------------- |
+| `MONGODB_URL`   | `mongodb://localhost:27017` | URL de conexión a MongoDB  |
+| `DATABASE_NAME` | `facelib`                   | Nombre de la base de datos |
+| `ENV`           | `development`               | Entorno de ejecución       |
+
+Para configurar el proyecto creá un archivo `.env`
+
 ## Correr los tests
 
 ```bash
