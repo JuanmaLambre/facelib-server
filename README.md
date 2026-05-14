@@ -1,0 +1,34 @@
+# facelib-server
+
+Servidor de reconocimiento facial para alumnos de la FIUBA.
+
+## Stack
+
+- **FastAPI** — framework web
+- **motor** — driver async para MongoDB
+- **face_recognition** — detección de caras
+- **MongoDB** — almacenamiento
+- **Docker + docker-compose** — entorno de desarrollo y deploy
+- **uv** — gestión de dependencias
+
+Requisitos:
+
+- Docker y docker-compose
+
+## Correr el proyecto
+
+```bash
+docker-compose build
+docker-compose up
+```
+
+El servidor queda disponible en `http://localhost:8000`.  
+Documentación interactiva: `http://localhost:8000/docs`.
+
+## Correr los tests
+
+```bash
+docker-compose exec api uv run pytest
+```
+
+Para correr los tests localmente sin Docker, instalar dependencias con `uv sync` y luego `uv run pytest`.
