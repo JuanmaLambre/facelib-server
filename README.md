@@ -27,11 +27,13 @@ Documentación interactiva: `http://localhost:8000/docs`.
 
 ## Variables de entorno
 
-| Variable        | Default                     | Descripción                |
-| --------------- | --------------------------- | -------------------------- |
-| `MONGODB_URL`   | `mongodb://localhost:27017` | URL de conexión a MongoDB  |
-| `DATABASE_NAME` | `facelib`                   | Nombre de la base de datos |
-| `ENV`           | `development`               | Entorno de ejecución       |
+| Variable               | Default                     | Descripción                                    |
+| ---------------------- | --------------------------- | ---------------------------------------------- |
+| `MONGODB_URL`          | `mongodb://localhost:27017` | URL de conexión a MongoDB                      |
+| `DATABASE_NAME`        | `facelib`                   | Nombre de la base de datos                     |
+| `ENV`                  | `development`               | Entorno                                        |
+| `GOOGLE_CLIENT_ID`     | —                           | Client ID de OAuth2 (Google Cloud Console)     |
+| `GOOGLE_CLIENT_SECRET` | —                           | Client Secret de OAuth2 (Google Cloud Console) |
 
 Para configurar el proyecto creá un archivo `.env`
 
